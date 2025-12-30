@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "dominium:broken_piece_1",
+    "2": "dominium:broken_piece_2",
+    "3": "dominium:broken_piece_3"
+  },
+  "pattern": [
+    " 2 ",
+    "3  ",
+    "  1"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dominium:broken_eternal_divinity"
+  }
+}

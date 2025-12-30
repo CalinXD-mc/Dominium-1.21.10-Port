@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "minecraft:deepslate_tiles",
+    "E": "minecraft:ender_pearl",
+    "L": "minecraft:lodestone"
+  },
+  "pattern": [
+    "DDD",
+    "DED",
+    "DLD"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dominium:waystone"
+  }
+}

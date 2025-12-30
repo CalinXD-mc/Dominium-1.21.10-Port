@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "dominium:ancient_bone_alloy",
+    "2": "dominium:ancient_bone_alloy_chunk"
+  },
+  "pattern": [
+    "22 ",
+    "21 ",
+    "  2"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dominium:eternal_divinity"
+  }
+}

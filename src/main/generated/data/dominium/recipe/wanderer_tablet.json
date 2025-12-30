@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:blackstone",
+    "E": "minecraft:ender_eye"
+  },
+  "pattern": [
+    "BBB",
+    "BEB",
+    "BBB"
+  ],
+  "result": {
+    "count": 1,
+    "id": "dominium:wanderer_tablet"
+  }
+}

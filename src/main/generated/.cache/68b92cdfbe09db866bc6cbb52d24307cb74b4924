@@ -1,0 +1,6 @@
+// 1.21.10	-999999999-01-01T00:00:00	Dominium/Tags for minecraft:block
+c8638afff67f5af48192f0d378b27cdcaec676e5 data/minecraft/tags/block/mineable/pickaxe.json
+bc48ed0acd5955e5417d17efee98a65931fdbaba data/minecraft/tags/block/needs_stone_tool.json
+099c45aaa809e137201a2f387e2f6ef83c1dcaf6 data/minecraft/tags/block/slabs.json
+6803963b72feb00dcc5089cbb4a5be14071f6179 data/minecraft/tags/block/stairs.json
+7dfab969e56c6fd36568811422f3524c16e7540c data/minecraft/tags/block/walls.json

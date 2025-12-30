@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "1": "dominium:ancient_bone_alloy"
+  },
+  "pattern": [
+    "1  ",
+    "   ",
+    "   "
+  ],
+  "result": {
+    "count": 4,
+    "id": "dominium:ancient_bone_alloy_chunk"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "minecraft:book",
+    "D": "minecraft:deepslate_tiles",
+    "R": "dominium:soul_orb"
+  },
+  "pattern": [
+    "BD ",
+    "DR ",
+    "   "
+  ],
+  "result": {
+    "count": 1,
+    "id": "dominium:contract"
+  }
+}
