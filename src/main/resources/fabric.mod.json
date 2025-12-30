@@ -3,9 +3,9 @@
 	"id": "dominium",
 	"version": "${version}",
 	"name": "Dominium",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A Minecraft mod that (maybe) adds functional Soul Sand Valley themed furniture.",
 	"authors": [
-		"Me!"
+		"CalinXD!"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",

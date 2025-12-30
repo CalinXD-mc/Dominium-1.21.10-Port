@@ -14,12 +14,10 @@ public class ModComponents implements WorldComponentInitializer {
     @Override
     public void registerWorldComponentFactories(WorldComponentFactoryRegistry registry) {}
 
-    // Helper method to get custom data component
     private static NbtComponent getCustomData(ItemStack stack) {
         return stack.getOrDefault(DataComponentTypes.CUSTOM_DATA, NbtComponent.DEFAULT);
     }
 
-    // Helper method to set custom data component
     private static void setCustomData(ItemStack stack, NbtComponent data) {
         stack.set(DataComponentTypes.CUSTOM_DATA, data);
     }

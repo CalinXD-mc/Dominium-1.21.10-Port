@@ -95,8 +95,6 @@ public class ModReferenceEnglishLangProvider extends FabricLanguageProvider {
         //Sounds
         translationBuilder.add("subtitles.event.dominium_boom","Forfeit...");
         translationBuilder.add("subtitles.soul_glass.soul_glass_pling","Soul Glass Plings");
-//        translationBuilder.add("subtitles.event.dominium_boom","Forfeit...");
-//        translationBuilder.add("subtitles.event.dominium_boom","Forfeit...");
 
         //misc
         translationBuilder.add("itemGroup.dominium.dominium", "Dominium");

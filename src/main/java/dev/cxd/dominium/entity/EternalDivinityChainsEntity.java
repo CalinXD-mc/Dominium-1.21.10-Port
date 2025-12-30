@@ -124,7 +124,6 @@ public class EternalDivinityChainsEntity extends MobEntity {
             this.spawnAnimationState.start(this.age);
         }
 
-        // Idle animation loop
         if (this.idleAnimationTimeout <= 0) {
             this.idleAnimationTimeout = 20;
             this.idleAnimationState.start(this.age);

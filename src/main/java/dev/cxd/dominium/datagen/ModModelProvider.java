@@ -54,15 +54,4 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.ITEM_MARKER, Models.GENERATED);
     }
 
-//    protected Identifier registerCubeColumnModel(BlockStateModelGenerator blockStateModelGenerator, Block block, String side, String bottom, String top) {
-//        return Models.CUBE_BOTTOM_TOP.upload(
-//                block,
-//                new TextureMap()
-//                        .put(TextureKey.SIDE, new Identifier(Dominium.MOD_ID, "block/" + side))
-//                        .put(TextureKey.BOTTOM, new Identifier(Dominium.MOD_ID, "block/" + bottom))
-//                        .put(TextureKey.TOP, new Identifier(Dominium.MOD_ID, "block/" + top)),
-//                blockStateModelGenerator.modelCollector
-//        );
-//    }
-
 }

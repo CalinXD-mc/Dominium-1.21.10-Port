@@ -23,27 +23,6 @@ public class ContractUnsignedItem extends WritableBookItem {
         this.rarity = rarity;
     }
 
-//    @Override
-//    public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
-//        ItemStack unsignedStack = user.getStackInHand(hand);
-//
-//        if(user.isSneaking()) {
-//            if (ModComponents.getContractSigned(unsignedStack) != 0) {
-//                return TypedActionResult.fail(unsignedStack);
-//            }
-//
-//            ItemStack signedStack = new ItemStack(ModItems.CONTRACT_SIGNED);
-//
-//            ModComponents.setVesselUuid(signedStack, user.getUuid().toString());
-//            ModComponents.setContractSigned(signedStack, 1);
-//            ModComponents.setPlayerNameForSoulOwning(signedStack, user.getName().getString());
-//            user.setStackInHand(hand, signedStack);
-//            return TypedActionResult.success(signedStack, world.isClient());
-//        }
-//        return TypedActionResult.success(unsignedStack, world.isClient());
-//    }
-
-
     @Override
     public ActionResult use(World world, PlayerEntity user, Hand hand) {
 

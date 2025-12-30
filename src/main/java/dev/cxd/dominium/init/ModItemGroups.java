@@ -64,7 +64,6 @@ public class ModItemGroups {
                     })
                     .build();
 
-            // Register the group only if config is true
             Registry.register(Registries.ITEM_GROUP,
                     Identifier.of("dominium", "dominium_experimental"),
                     EXPERIMENTAL_DOMINIUM_GROUP);

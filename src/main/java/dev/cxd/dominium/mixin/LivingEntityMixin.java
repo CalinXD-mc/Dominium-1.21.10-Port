@@ -97,7 +97,6 @@ public class LivingEntityMixin {
             }
         }
 
-        // Safe check: only proceed if attacker is ServerPlayerEntity
         if (!(source.getAttacker() instanceof ServerPlayerEntity attacker)) {
             return;
         }
@@ -106,7 +105,6 @@ public class LivingEntityMixin {
             return;
         }
 
-        // Now attacker and victim are both safely cast ServerPlayerEntity
         if (attacker.getMainHandStack().isOf(ModItems.GILDED_ONYX) && amount >= victim.getHealth()) {
             victim.addStatusEffect(new StatusEffectInstance(RegistryEntry.of(ModStatusEffects.SOUL_STRAIN), 180 * 20, 0, false, false, true));
 
@@ -147,7 +145,6 @@ public class LivingEntityMixin {
                             victim.getX(), victim.getY(), victim.getZ(),
                             1, 0, 0, 0, 0);
 
-                    // Capture final variables for lambda
                     final int finalDurability = durability;
                     final ServerPlayerEntity finalVictim = victim;
                     final ServerPlayerEntity finalAttacker = attacker;
@@ -226,13 +223,12 @@ public class LivingEntityMixin {
                             victim.getX(), victim.getY(), victim.getZ(),
                             1, 0, 0, 0, 0);
 
-                    // Capture final variables
                     final ServerPlayerEntity finalVictim = victim;
                     final ServerPlayerEntity finalAttacker = attacker;
                     final ItemStack finalStack = stack;
 
                     DelayedTaskScheduler.schedule(server, 40, () -> {
-                        finalVictim.addVelocity(0, 50d, 0);  // Changed from 5d to 0 for straight up
+                        finalVictim.addVelocity(0, 50d, 0);
                         finalVictim.velocityModified = true;
 
                         finalAttacker.addStatusEffect(new StatusEffectInstance(RegistryEntry.of(ModStatusEffects.REGRET), 100, 0, true, false, true));

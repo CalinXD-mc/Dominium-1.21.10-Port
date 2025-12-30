@@ -22,7 +22,7 @@ public class ModEvents {
                 Block block = world.getBlockState(pos.down()).getBlock();
 
                 if (block == Blocks.SOUL_SAND || block == Blocks.SOUL_SOIL) {
-                    int count = 2 + world.getRandom().nextInt(4); // 2–5 inclusive
+                    int count = 2 + world.getRandom().nextInt(4);
                     ItemStack stack = new ItemStack(ModItems.SOUL_ORB, count);
 
                     world.spawnEntity(new ItemEntity(
