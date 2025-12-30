@@ -1,9 +1,11 @@
 package dev.cxd.dominium;
 
 import dev.cxd.dominium.command.MarkerCommand;
+import dev.cxd.dominium.config.ModConfig;
 import dev.cxd.dominium.entity.EternalDivinityChainsEntity;
 import dev.cxd.dominium.init.*;
 import dev.cxd.dominium.utils.DelayedTaskScheduler;
+import eu.midnightdust.lib.config.MidnightConfig;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -28,6 +30,8 @@ public class Dominium implements ModInitializer {
 	@Override
 	public void onInitialize() {
 		DominiumInitializer.init();
+
+		MidnightConfig.init(MOD_ID, ModConfig.class);
 
 		FabricDefaultAttributeRegistry.register(ModEntities.ETERNAL_DIVINITY_CHAINS, EternalDivinityChainsEntity.createAttributes());
 

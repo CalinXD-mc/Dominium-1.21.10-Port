@@ -148,15 +148,6 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                         .criterion(hasItem(Items.BEDROCK), conditionsFromItem(Items.BEDROCK))
                         .offerTo(exporter);
 
-                createShaped(RecipeCategory.MISC, ModItems.DOMINIC_EFFIGY)
-                        .pattern("111")
-                        .pattern("121")
-                        .pattern(" 1 ")
-                        .input('1', Items.STONE)
-                        .input('2', ModItems.DOMINIC_ORB)
-                        .criterion(hasItem(Items.BEDROCK), conditionsFromItem(Items.BEDROCK))
-                        .offerTo(exporter);
-
                 offerSmelting(List.of(Items.SOUL_SAND), RecipeCategory.MISC, ModBlocks.SOUL_GLASS,
                         0.7f, 160, "bone_pile_from_bone_dust");
             }

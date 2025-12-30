@@ -37,93 +37,98 @@ public class WaystoneBlock extends Block {
     public static final VoxelShape MIDDLE_SHAPE;
     public static final VoxelShape BASE_SHAPE;
 
-//    @Override
-//    public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand activeHand, BlockHitResult hit) {
-//        Hand hand = activeHand; // use the passed-in hand
-//        ItemStack held = player.getStackInHand(hand);
-//
-//        if (!(held.getItem() instanceof ContractSigned || held.getItem() instanceof WandererTabletSigned || held.getItem() instanceof SoulboundContractSigned))
-//            return ActionResult.PASS;
-//
-//        String uuidStr = String.valueOf(ModComponents.getVesselUuid(held));
-//        if (uuidStr == null || uuidStr.isEmpty()) return ActionResult.FAIL;
-//
-//        UUID uuid = UUID.fromString(uuidStr);
-//
-//        if (world instanceof ServerWorld serverWorld) {
-//
-//            MinecraftServer server = serverWorld.getServer();
-//            ServerPlayerEntity targetPlayer = server.getPlayerManager().getPlayer(uuid);
-//            if (targetPlayer == null) return ActionResult.FAIL;
-//
-//            if (held.getItem() instanceof ContractSigned) {
-//                if (player.experienceLevel < 5) {
-//                    player.sendMessage(Text.literal("You do not have enough XP levels!").formatted(Formatting.RED), true);
-//                    if (player instanceof ServerPlayerEntity svPlayer)
-//                        svPlayer.setExperienceLevel(targetPlayer.experienceLevel - 5);
-//                    return ActionResult.FAIL;
-//                }
-//                player.setStackInHand(hand, ItemStack.EMPTY);
-//            }
-//
-//            if (held.getItem() instanceof WandererTabletSigned) {
-//                if (!targetPlayer.isSneaking()) {
-//                    player.sendMessage(Text.literal(targetPlayer.getName().getString() + " must be sneaking to be teleported!").formatted(Formatting.RED), true);
-//                    targetPlayer.sendMessage(Text.literal("Someone tried to Teleport you but, You must be sneaking to be teleported!").formatted(Formatting.RED), true);
-//                    return ActionResult.FAIL;
-//                }
-//
-//                if (targetPlayer.experienceLevel < 10) {
-//                    player.sendMessage(Text.literal(targetPlayer.getName().getString() + " does not have enough XP levels!").formatted(Formatting.RED), true);
-//                    targetPlayer.sendMessage(Text.literal("You do not have enough XP levels!").formatted(Formatting.RED), true);
-//                    targetPlayer.setExperienceLevel(targetPlayer.experienceLevel - 10);
-//                    return ActionResult.FAIL;
-//                }
-//            }
-//
-//            player.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
-//                    ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
-//
-//            targetPlayer.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
-//                    ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
-//
-//            serverWorld.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
-//                    pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
-//                    20, 0.3, 0.5, 0.3, 0.01);
-//
-//            targetPlayer.getEntityWorld().spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
-//                    targetPlayer.getX(), targetPlayer.getY() + 1, targetPlayer.getZ(),
-//                    20, 0.3, 0.5, 0.3, 0.01);
-//
-//            targetPlayer.getEntityWorld().spawnParticles(ModParticles.CHANT,
-//                    targetPlayer.getX(), targetPlayer.getY() - 0.45, targetPlayer.getZ(),
-//                    1, 0.0, 0.0, 0.0, 0.0);
-//
-//            targetPlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 100, 4));
-//            targetPlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 7));
-//
-//            DelayedTaskScheduler.schedule(server, 100, () -> {
-//                server.execute(() -> {
-//                    targetPlayer.teleport(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, false);
-//
-//                    serverWorld.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
-//                            pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
-//                            20, 0.3, 0.5, 0.3, 0.01);
-//
-//                    targetPlayer.getEntityWorld().spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
-//                            targetPlayer.getX(), targetPlayer.getY() + 1, targetPlayer.getZ(),
-//                            20, 0.3, 0.5, 0.3, 0.01);
-//
-//                    player.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
-//                            ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
-//                    targetPlayer.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
-//                            ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
-//                });
-//            });
-//        }
-//
-//        return ActionResult.SUCCESS;
-//    }
+    @Override
+    protected ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, BlockHitResult hit) {
+        Hand hand = player.getActiveHand();
+        ItemStack held = player.getStackInHand(hand);
+
+        if (!(held.getItem() instanceof ContractSigned || held.getItem() instanceof WandererTabletSigned))
+            return ActionResult.PASS;
+
+        String uuidStr = ModComponents.getVesselUuid(held).orElse(null);
+        if (uuidStr == null || uuidStr.isEmpty()) return ActionResult.FAIL;
+
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(uuidStr);
+        } catch (IllegalArgumentException e) {
+            return ActionResult.FAIL;
+        }
+
+        if (world instanceof ServerWorld serverWorld) {
+
+            MinecraftServer server = serverWorld.getServer();
+            ServerPlayerEntity targetPlayer = server.getPlayerManager().getPlayer(uuid);
+            if (targetPlayer == null) return ActionResult.FAIL;
+
+            if (held.getItem() instanceof ContractSigned) {
+                if (player.experienceLevel < 5) {
+                    player.sendMessage(Text.literal("You do not have enough XP levels!").formatted(Formatting.RED), true);
+                    if (player instanceof ServerPlayerEntity svPlayer)
+                        svPlayer.setExperienceLevel(targetPlayer.experienceLevel - 5);
+                    return ActionResult.FAIL;
+                }
+                player.setStackInHand(hand, ItemStack.EMPTY);
+            }
+
+            if (held.getItem() instanceof WandererTabletSigned) {
+                if (!targetPlayer.isSneaking()) {
+                    player.sendMessage(Text.literal(targetPlayer.getName().getString() + " must be sneaking to be teleported!").formatted(Formatting.RED), true);
+                    targetPlayer.sendMessage(Text.literal("Someone tried to Teleport you but, You must be sneaking to be teleported!").formatted(Formatting.RED), true);
+                    return ActionResult.FAIL;
+                }
+
+                if (targetPlayer.experienceLevel < 10) {
+                    player.sendMessage(Text.literal(targetPlayer.getName().getString() + " does not have enough XP levels!").formatted(Formatting.RED), true);
+                    targetPlayer.sendMessage(Text.literal("You do not have enough XP levels!").formatted(Formatting.RED), true);
+                    targetPlayer.setExperienceLevel(targetPlayer.experienceLevel - 10);
+                    return ActionResult.FAIL;
+                }
+            }
+
+            player.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
+                    ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+
+            targetPlayer.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
+                    ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+
+            serverWorld.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
+                    pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                    20, 0.3, 0.5, 0.3, 0.01);
+
+            targetPlayer.getEntityWorld().spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
+                    targetPlayer.getX(), targetPlayer.getY() + 1, targetPlayer.getZ(),
+                    20, 0.3, 0.5, 0.3, 0.01);
+
+            targetPlayer.getEntityWorld().spawnParticles(ModParticles.CHANT,
+                    targetPlayer.getX(), targetPlayer.getY() - 0.45, targetPlayer.getZ(),
+                    1, 0.0, 0.0, 0.0, 0.0);
+
+            targetPlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.WEAKNESS, 100, 4));
+            targetPlayer.addStatusEffect(new StatusEffectInstance(StatusEffects.SLOWNESS, 100, 7));
+
+            DelayedTaskScheduler.schedule(server, 100, () -> {
+                server.execute(() -> {
+                    targetPlayer.teleport(pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, false);
+
+                    serverWorld.spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
+                            pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5,
+                            20, 0.3, 0.5, 0.3, 0.01);
+
+                    targetPlayer.getEntityWorld().spawnParticles(ParticleTypes.SOUL_FIRE_FLAME,
+                            targetPlayer.getX(), targetPlayer.getY() + 1, targetPlayer.getZ(),
+                            20, 0.3, 0.5, 0.3, 0.01);
+
+                    player.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
+                            ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+                    targetPlayer.getEntityWorld().playSound(null, BlockPos.ofFloored(player.getEntityPos()),
+                            ModSounds.WAYSTONE_ACTIVATE, SoundCategory.PLAYERS, 1.0f, 1.0f);
+                });
+            });
+        }
+
+        return super.onUse(state, world, pos, player, hit);
+    }
 
     public WaystoneBlock(Settings settings) {
         super(settings);

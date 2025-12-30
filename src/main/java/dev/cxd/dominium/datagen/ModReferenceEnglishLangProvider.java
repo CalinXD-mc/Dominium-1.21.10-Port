@@ -16,27 +16,27 @@ public class ModReferenceEnglishLangProvider extends FabricLanguageProvider {
     @Override
     public void generateTranslations(RegistryWrapper.WrapperLookup wrapperLookup, TranslationBuilder translationBuilder) {
         //Blocks
-        translationBuilder.add("block.dominium.ancienter_debris", "Ancienter Debris");
+        translationBuilder.add("item.dominium.ancienter_debris", "Ancienter Debris");
 
-        translationBuilder.add("block.dominium.soul_sandstone", "Soul Sandstone");
+        translationBuilder.add("item.dominium.soul_sandstone", "Soul Sandstone");
 
-        translationBuilder.add("block.dominium.smooth_soul_sandstone", "Smooth Soul Sandstone");
-        translationBuilder.add("block.dominium.smooth_soul_sandstone_stairs", "Smooth Soul Sandstone Stairs");
-        translationBuilder.add("block.dominium.smooth_soul_sandstone_slab", "Smooth Soul Sandstone Slab");
-        translationBuilder.add("block.dominium.smooth_soul_sandstone_wall", "Smooth Soul Sandstone Wall");
+        translationBuilder.add("item.dominium.smooth_soul_sandstone", "Smooth Soul Sandstone");
+        translationBuilder.add("item.dominium.smooth_soul_sandstone_stairs", "Smooth Soul Sandstone Stairs");
+        translationBuilder.add("item.dominium.smooth_soul_sandstone_slab", "Smooth Soul Sandstone Slab");
+        translationBuilder.add("item.dominium.smooth_soul_sandstone_wall", "Smooth Soul Sandstone Wall");
 
-        translationBuilder.add("block.dominium.suspicious_bone_block", "Bone Block");
-        translationBuilder.add("block.dominium.suspicious_bone_block.alt", "Bone Block?");
+        translationBuilder.add("item.dominium.suspicious_bone_block", "Bone Block");
+        translationBuilder.add("item.dominium.suspicious_bone_block.alt", "Bone Block?");
 
-        translationBuilder.add("block.dominium.soul_glass", "Soul Glass");
-        translationBuilder.add("block.dominium.soul_candle", "Soul Candle");
+        translationBuilder.add("item.dominium.soul_glass", "Soul Glass");
+        translationBuilder.add("item.dominium.soul_candle", "Soul Candle");
 
-        translationBuilder.add("block.dominium.waystone", "Waystone");
-        translationBuilder.add("block.dominium.idol", "Idol");
-        translationBuilder.add("block.dominium.vessel", "Vessel");
+        translationBuilder.add("item.dominium.waystone", "Waystone");
+        translationBuilder.add("item.dominium.idol", "Idol");
+        translationBuilder.add("item.dominium.vessel", "Vessel");
 
-        translationBuilder.add("block.dominium.suspicious_dirt", "Suspicious Dirt");
-        translationBuilder.add("block.dominium.suspicious_soul_sand", "Suspicious Soul Sand");
+        translationBuilder.add("item.dominium.suspicious_dirt", "Suspicious Dirt");
+        translationBuilder.add("item.dominium.suspicious_soul_sand", "Suspicious Soul Sand");
 
         //Items
         translationBuilder.add("item.dominium.contract", "Contract");
