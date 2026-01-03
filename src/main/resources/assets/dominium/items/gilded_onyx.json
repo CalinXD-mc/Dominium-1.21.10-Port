@@ -1,0 +1,25 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "cases": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "dominium:item/gilded_onyx_handheld"
+        },
+        "when": [
+          "thirdperson_lefthand",
+          "thirdperson_righthand",
+          "firstperson_lefthand",
+          "firstperson_righthand"
+        ]
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "dominium:item/gilded_onyx"
+    },
+    "property": "minecraft:display_context"
+  }
+
+}

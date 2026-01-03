@@ -45,7 +45,6 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerator.register(ModItems.ANCIENT_BONE_ALLOY, Models.GENERATED);
         itemModelGenerator.register(ModItems.ANCIENT_BONE_ALLOY_CHUNK, Models.GENERATED);
 
-        itemModelGenerator.register(ModItems.GILDED_ONYX, Models.GENERATED);
         itemModelGenerator.register(ModItems.ETERNAL_DIVINITY, Models.GENERATED);
         itemModelGenerator.register(ModItems.ETERNAL_DIVINITY_PIECE1, Models.GENERATED);
         itemModelGenerator.register(ModItems.ETERNAL_DIVINITY_PIECE2, Models.GENERATED);

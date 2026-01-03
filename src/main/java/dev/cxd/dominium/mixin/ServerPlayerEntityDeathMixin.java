@@ -22,13 +22,5 @@ public class ServerPlayerEntityDeathMixin {
         BlockPos posBelow = player.getBlockPos().down();
         boolean onSoulBlock = player.getEntityWorld().getBlockState(posBelow).isOf(Blocks.SOUL_SAND)
                 || player.getEntityWorld().getBlockState(posBelow).isOf(Blocks.SOUL_SOIL);
-
-        if (onSoulBlock) {
-            int amount = 2 + player.getRandom().nextInt(4);
-
-            for (int i = 0; i < amount; i++) {
-                player.dropItem(ModItems.DOMINIC_ORB.getDefaultStack(), false);
-            }
-        }
     }
 }

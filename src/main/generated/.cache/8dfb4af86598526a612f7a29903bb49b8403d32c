@@ -14,7 +14,6 @@ e89d1d911aadcfac4eb7f067a9fd5b801132e67c assets/dominium/items/broken_piece_3.js
 2b31b90261b77920651d912ffbffc958f33fb9fc assets/dominium/items/contract_signed.json
 8c61209f71801104dbb696adaa46bf63cdca4c44 assets/dominium/items/dominic_orb.json
 eed778e8684dd6925e133c9dec6f50d5545658b5 assets/dominium/items/eternal_divinity.json
-ac609821bd49cadbe6cea6a901256a796416ee4f assets/dominium/items/gilded_onyx.json
 c20403cad168249d1c40cd432f589fd1a4c3c70d assets/dominium/items/item_marker.json
 cf7c940665ee58bb147f58d889a95897ce99a78b assets/dominium/items/smooth_soul_sandstone.json
 2ba2da523118eeea016a854bf86e7c75683fa31f assets/dominium/items/smooth_soul_sandstone_slab.json
@@ -45,7 +44,6 @@ a3bed73c84173b1c05426272e3aba50582d37959 assets/dominium/models/item/contract.js
 2783f5bad233b4ef5062dc84f43bd1d2b19bf386 assets/dominium/models/item/contract_signed.json
 ea107c29ac5bf6f35c09c973beabd2e6093ce78a assets/dominium/models/item/dominic_orb.json
 1729fdad76a0d38bb83f0d8a5cbb7192c7fd04e2 assets/dominium/models/item/eternal_divinity.json
-fde47984ceceb8e59b63ebaacbb182b5e5dcfc95 assets/dominium/models/item/gilded_onyx.json
 ead7d16729e90068fac38ec1579f9dc6ad8bb586 assets/dominium/models/item/item_marker.json
 a6a8513a701981761aed94730bdd3c9a8a5b76c9 assets/dominium/models/item/soul_orb.json
 15f40daf734c19bb6996afc1cc2e4daad54ede53 assets/dominium/models/item/wanderer_tablet.json
