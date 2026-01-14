@@ -1,6 +1,7 @@
 package dev.cxd.dominium.entity;
 
 import dev.cxd.dominium.init.*;
+import dev.cxd.dominium.network.ScreenShakeS2CPacket;
 import dev.cxd.dominium.utils.CanBanPeopleItem;
 import net.minecraft.entity.AnimationState;
 import net.minecraft.entity.Entity;
@@ -171,6 +172,9 @@ public class EternalDivinityChainsEntity extends MobEntity {
                         if (bound.hasStatusEffect(RegistryEntry.of(ModStatusEffects.SOUL_STRAIN))) {
                             if (bound instanceof ServerPlayerEntity serverBound) {
                                 serverBound.removeStatusEffect(RegistryEntry.of(ModStatusEffects.SOUL_STRAIN));
+
+                                spawnBanParticles(bound.getEntityPos());
+
                                 banOrSpectator(serverBound);
                             }
 
@@ -236,6 +240,51 @@ public class EternalDivinityChainsEntity extends MobEntity {
 
         if (source.isOf(DamageTypes.GENERIC_KILL)) return super.damage(world, source, amount);
         return false;
+    }
+
+    private void spawnBanParticles(Vec3d position) {
+        if (getEntityWorld() instanceof ServerWorld serverWorld) {
+            serverWorld.spawnParticles(
+                    ModParticles.X_LOCKED_PARTICLE,
+                    position.x, position.y + 1.0, position.z,
+                    1, 0, 0, 0, 0
+            );
+
+            serverWorld.spawnParticles(
+                    ModParticles.Y_LOCKED_PARTICLE,
+                    position.x, position.y + 1.0, position.z,
+                    1, 0, 0, 0, 0
+            );
+
+            serverWorld.spawnParticles(
+                    ModParticles.Z_LOCKED_PARTICLE,
+                    position.x, position.y + 1.0, position.z,
+                    1, 0, 0, 0, 0
+            );
+
+            int particleCount = 300;
+            for (int i = 0; i < particleCount; i++) {
+                double angle = serverWorld.random.nextDouble() * Math.PI * 2;
+                double pitch = (serverWorld.random.nextDouble() - 0.5) * Math.PI;
+                double speed = 0.2 + serverWorld.random.nextDouble() * 0.4;
+
+                double velocityX = Math.cos(angle) * Math.cos(pitch) * speed;
+                double velocityY = Math.sin(pitch) * speed;
+                double velocityZ = Math.sin(angle) * Math.cos(pitch) * speed;
+
+                serverWorld.spawnParticles(
+                        ModParticles.EXPLOSION_BURST,
+                        position.x, position.y + 1.0, position.z,
+                        1, velocityX, velocityY, velocityZ, 0
+                );
+            }
+
+            for (ServerPlayerEntity player : serverWorld.getPlayers()) {
+                if (player.squaredDistanceTo(position) <= 64 * 64) {
+                    ScreenShakeS2CPacket.send(player, 1.0f, 130);
+                }
+            }
+        }
     }
 
     public static DefaultAttributeContainer.Builder createAttributes() {

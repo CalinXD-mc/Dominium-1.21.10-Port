@@ -5,8 +5,13 @@ import dev.cxd.dominium.client.entity.eternal_divinity_chains.EternalDivinityCha
 import dev.cxd.dominium.init.ModBlocks;
 import dev.cxd.dominium.init.ModEntities;
 import dev.cxd.dominium.init.ModParticles;
+import dev.cxd.dominium.network.ScreenShakeS2CPacket;
+import dev.cxd.dominium.particle.AxisLockedParticles.XAxisParticle;
+import dev.cxd.dominium.particle.AxisLockedParticles.YAxisParticle;
+import dev.cxd.dominium.particle.AxisLockedParticles.ZAxisParticle;
 import dev.cxd.dominium.particle.ChantDirectionalLockedParticle;
 import dev.cxd.dominium.particle.DominicSymbolParticle;
+import dev.cxd.dominium.particle.ExplosionBurstParticle;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -30,5 +35,13 @@ public class DominiumClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.CHANT, ChantDirectionalLockedParticle.Factory::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.DOMINIC_SYMBOL, DominicSymbolParticle.Factory::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.DOMINIC_BALL, GlowParticle.ElectricSparkFactory::new);
+
+        ParticleFactoryRegistry.getInstance().register(ModParticles.X_LOCKED_PARTICLE, XAxisParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.Y_LOCKED_PARTICLE, YAxisParticle.Factory::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.Z_LOCKED_PARTICLE, ZAxisParticle.Factory::new);
+
+        ParticleFactoryRegistry.getInstance().register(ModParticles.EXPLOSION_BURST, ExplosionBurstParticle.Factory::new);
+
+        ScreenShakeS2CPacket.registerClient();
     }
 }

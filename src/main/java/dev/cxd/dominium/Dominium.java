@@ -5,6 +5,7 @@ import dev.cxd.dominium.command.NoEnchantZoneCommand;
 import dev.cxd.dominium.config.ModConfig;
 import dev.cxd.dominium.entity.EternalDivinityChainsEntity;
 import dev.cxd.dominium.init.*;
+import dev.cxd.dominium.network.ScreenShakeS2CPacket;
 import dev.cxd.dominium.utils.DelayedTaskScheduler;
 import dev.cxd.dominium.utils.ZoneManager;
 import eu.midnightdust.lib.config.MidnightConfig;
@@ -46,6 +47,8 @@ public class Dominium implements ModInitializer {
 
 		CommandRegistrationCallback.EVENT.register(MarkerCommand::register);
 		CommandRegistrationCallback.EVENT.register(NoEnchantZoneCommand::register);
+
+		ScreenShakeS2CPacket.register();
 
 		LOGGER.info("Hello Fabric world!");
 	}

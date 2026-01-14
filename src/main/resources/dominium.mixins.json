@@ -3,7 +3,11 @@
 	"package": "dev.cxd.dominium.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"LivingEntityMixin"
+		"LivingEntityMixin",
+		"ServerPlayerEntityDeathMixin",
+		"client.CameraAccessor",
+		"client.CameraShakeMixin",
+		"client.MinecraftClientMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
