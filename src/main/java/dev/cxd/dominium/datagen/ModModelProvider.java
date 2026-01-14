@@ -19,12 +19,6 @@ public class ModModelProvider extends FabricModelProvider {
 
         BlockStateModelGenerator.BlockTexturePool smoothSoulSandstonePool = blockStateModelGenerator.registerCubeAllModelTexturePool(ModBlocks.SMOOTH_SOUL_SANDSTONE);
 
-//        blockStateModelGenerator.blockStateCollector.accept(
-//                BlockStateModelGenerator.createSingletonBlockState(ModBlocks.SOUL_SANDSTONE,
-//                        registerCubeColumnModel(blockStateModelGenerator,
-//                                ModBlocks.SOUL_SANDSTONE, "soul_sandstone", "soul_sandstone_bottom", "soul_sandstone_top"))
-//        );
-
         blockStateModelGenerator.registerSingleton(ModBlocks.SOUL_SANDSTONE, TexturedModel.CUBE_BOTTOM_TOP);
         smoothSoulSandstonePool.stairs(ModBlocks.SMOOTH_SOUL_SANDSTONE_STAIRS);
         smoothSoulSandstonePool.slab(ModBlocks.SMOOTH_SOUL_SANDSTONE_SLAB);
